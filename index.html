@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda | Gemuruh Senja 2027</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="kepala">
+    <div class="wadah kepala-isi">
+      <a href="index.html" class="logo">Gemuruh Senja</a>
+      <button id="tombol-menu" class="tombol-menu" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+      <nav id="menu" aria-label="Menu utama">
+        <ul>
+          <li><a href="index.html" class="aktif" aria-current="page">Beranda</a></li>
+          <li><a href="jadwal.html">Jadwal</a></li>
+          <li><a href="tiket.html">Beli tiket</a></li>
+          <li><a href="pesanan.html">Pesanan saya <span id="jumlah-pesanan" class="lencana" hidden></span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="poster" aria-labelledby="judul-utama">
+      <div class="wadah">
+        <h1 id="judul-utama">Gemuruh Senja</h1>
+        <div class="poster-info">
+          <p>17 dan 18 Juli 2027<br>Lapangan Senja Arena, Serang</p>
+          <div class="poster-aksi">
+            <a href="tiket.html" class="tombol">Beli tiket</a>
+            <a href="jadwal.html">Lihat jam tampil</a>
+          </div>
+        </div>
+        <div id="daftar-artis" class="lineup"></div>
+      </div>
+    </section>
+
+    <p class="hitung-mundur">
+      <span class="wadah">Gerbang dibuka dalam
+        <span><strong id="cd-hari">0</strong> hari</span>
+        <span><strong id="cd-jam">0</strong> jam</span>
+        <span><strong id="cd-menit">0</strong> menit</span>
+        <span><strong id="cd-detik">0</strong> detik</span>
+      </span>
+    </p>
+
+    <section class="wadah bagian belah" aria-labelledby="judul-info">
+      <h2 id="judul-info">Sebelum datang</h2>
+      <dl class="info">
+        <div><dt>Waktu</dt><dd>Sabtu dan Minggu, 17&ndash;18 Juli 2027. Gerbang dibuka pukul 14.00 WIB.</dd></div>
+        <div><dt>Lokasi</dt><dd>Lapangan Senja Arena, Kota Serang, Banten.</dd></div>
+        <div><dt>Usia</dt><dd>Minimal 13 tahun.</dd></div>
+        <div><dt>Yang dibawa</dt><dd>Kartu identitas dan e-tiket.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wadah bagian belah" aria-labelledby="judul-faq">
+      <h2 id="judul-faq">Pertanyaan umum</h2>
+      <div id="faq">
+        <article class="faq-item">
+          <button class="faq-tanya" aria-expanded="false">Bagaimana cara memesan tiket?</button>
+          <div class="faq-jawab"><p>Buka menu Beli tiket, pilih kategori, isi data pembeli, lalu tekan Buat pesanan.</p></div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-tanya" aria-expanded="false">Berapa tiket yang boleh dibeli?</button>
+          <div class="faq-jawab"><p>Maksimal 4 tiket untuk setiap alamat email.</p></div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-tanya" aria-expanded="false">Apakah pesanan bisa dibatalkan?</button>
+          <div class="faq-jawab"><p>Bisa, selama belum dibayar. Kuota tiket otomatis dikembalikan.</p></div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah">
+      <p>&copy; 2027 Gemuruh Senja Music Festival</p>
+      <p>Proyek UAS Pemrograman Web 1. Acara, artis, dan transaksi bersifat fiktif (simulasi).</p>
+    </div>
+  </footer>
+
+  <div id="notifikasi" class="notifikasi" role="status" aria-live="polite"></div>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/beranda.js"></script>
+</body>
+</html>
