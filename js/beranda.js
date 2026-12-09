@@ -1,6 +1,16 @@
-/* ===== Hitung mundur ===== */
+/* ===== Hitung mundur =====
+   KONSER.mulai memakai offset +07:00 (WIB / Asia/Jakarta) sehingga waktunya
+   konsisten di perangkat dengan zona waktu apa pun. */
 function perbaruiHitungMundur() {
-  const selisih = Math.max(0, new Date(KONSER.mulai) - new Date());
+  const selisih = new Date(KONSER.mulai) - new Date();
+
+  if (selisih <= 0) {
+    // Acara sudah dimulai: hentikan angka dan tampilkan informasi yang sesuai.
+    const isi = document.querySelector("#hitung-mundur .wadah");
+    if (isi) isi.textContent = "Gerbang sudah dibuka. Gemuruh Senja 2027 sedang berlangsung!";
+    return;
+  }
+
   const detik = Math.floor(selisih / 1000);
 
   document.getElementById("cd-hari").textContent = Math.floor(detik / 86400);
@@ -22,12 +32,13 @@ function tampilkanArtis() {
 
     penampil.forEach(function (j) {
       const artis = ARTIS.find(function (a) { return a.nama === j.artis; });
-      // Foto hanya ditampilkan jika ada file lokal dengan lisensi yang jelas
-      const foto = artis && artis.foto
-        ? "<img src='" + artis.foto + "' alt='Foto " + amankan(artis.nama) + "' loading='lazy'>"
-        : "<span class='foto-kosong' aria-hidden='true'>" + amankan(artis.nama.charAt(0)) + "</span>";
       const namaArtis = artis ? amankan(artis.nama) : amankan(j.artis);
       const genreArtis = artis ? amankan(artis.genre) : "";
+      // Foto hanya ditampilkan jika ada file lokal dengan lisensi yang jelas.
+      // Nilai atribut diamankan agar nama file/kutip tidak merusak HTML.
+      const foto = artis && artis.foto
+        ? "<img src='" + amankanAtribut(artis.foto) + "' alt='Foto " + amankanAtribut(artis.nama) + "' loading='lazy'>"
+        : "<span class='foto-kosong' aria-hidden='true'>" + amankan((artis ? artis.nama : j.artis).charAt(0)) + "</span>";
       isi += "<li class='kartu-artis'>" + foto +
         "<div class='teks-artis'><span class='nama'>" + namaArtis + "</span> <span class='genre'>" + genreArtis + "</span></div></li>";
     });

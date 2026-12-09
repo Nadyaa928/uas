@@ -24,7 +24,10 @@ function simpanData(kunci, data) {
 
 /* ----- Format & keamanan ----- */
 function formatRupiah(angka) {
-  return "Rp" + angka.toLocaleString("id-ID");
+  // Data dari LocalStorage bisa berupa teks atau rusak; tampilkan aman & tanpa nilai negatif.
+  const nilai = Number(angka);
+  if (!Number.isFinite(nilai)) return "Rp0";
+  return "Rp" + Math.max(0, nilai).toLocaleString("id-ID");
 }
 
 // Mencegah teks dari pengguna dibaca sebagai kode HTML
@@ -32,6 +35,16 @@ function amankan(teks) {
   const elemen = document.createElement("div");
   elemen.textContent = teks == null ? "" : String(teks);
   return elemen.innerHTML;
+}
+
+// Mencegah teks merusak nilai atribut HTML (mis. tanda kutip pada nama/file)
+function amankanAtribut(teks) {
+  return String(teks == null ? "" : teks)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 /* ----- Perhitungan tiket ----- */
@@ -58,15 +71,18 @@ function tampilkanNotifikasi(pesan) {
 function perbaruiLencana() {
   const aktif = ambilData("pesanan").filter(function (p) { return p.status !== "Dibatalkan"; });
   const lencana = document.getElementById("jumlah-pesanan");
+  if (!lencana) return;
   lencana.textContent = aktif.length;
   lencana.hidden = aktif.length === 0;
 }
 
 /* ----- Menu versi HP ----- */
 const tombolMenu = document.getElementById("tombol-menu");
-tombolMenu.addEventListener("click", function () {
-  const terbuka = document.getElementById("menu").classList.toggle("buka");
-  tombolMenu.setAttribute("aria-expanded", terbuka);
-});
+if (tombolMenu) {
+  tombolMenu.addEventListener("click", function () {
+    const terbuka = document.getElementById("menu").classList.toggle("buka");
+    tombolMenu.setAttribute("aria-expanded", terbuka);
+  });
+}
 
 perbaruiLencana();

@@ -36,7 +36,10 @@ function tampilkanPesanan() {
   const semua = ambilData("pesanan");
   const kata = inputCari.value.trim().toLowerCase();
   const hasil = semua.filter(function (p) {
-    return p.kode.toLowerCase().includes(kata) || p.nama.toLowerCase().includes(kata);
+    // Baca dengan aman walau ada data lama yang tidak lengkap
+    const kode = String(p.kode || "").toLowerCase();
+    const nama = String(p.nama || "").toLowerCase();
+    return kode.includes(kata) || nama.includes(kata);
   }).reverse();
 
   const wadah = document.getElementById("daftar-pesanan");
@@ -55,7 +58,7 @@ function tampilkanPesanan() {
     kartu.dataset.kode = p.kode;
     kartu.innerHTML =
       "<div class='badan'>" +
-        "<h2>" + amankan(p.kategori) + ", " + p.jumlah + " tiket</h2>" +
+        "<h2>" + amankan(p.kategori) + ", " + amankan(p.jumlah) + " tiket</h2>" +
         "<p>Atas nama " + amankan(p.nama) + "<br>Dipesan " + amankan(p.tanggal) + " via " + amankan(p.metode) + "</p>" +
         "<div class='aksi'>" + tombolAksi(p) + "</div>" +
       "</div>" +

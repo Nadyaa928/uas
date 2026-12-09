@@ -29,8 +29,10 @@ function tampilkanKategori() {
 
     // Warnai area yang sama pada denah
     const zona = document.querySelector(".zona[data-id='" + k.id + "']");
-    zona.style.setProperty("--zona", k.warna);
-    zona.classList.toggle("habis", sisa <= 0);
+    if (zona) {
+      zona.style.setProperty("--zona", k.warna);
+      zona.classList.toggle("habis", sisa <= 0);
+    }
 
     kartu.addEventListener("click", function () { pilihKategori(k.id); });
     wadah.appendChild(kartu);
@@ -157,7 +159,11 @@ function periksa(id) {
       const email = document.getElementById("email").value.trim().toLowerCase();
       let sudahBeli = 0;
       ambilData("pesanan").forEach(function (p) {
-        if (p.email === email && p.status !== "Dibatalkan") sudahBeli += p.jumlah;
+        // Pastikan jumlah dari LocalStorage berupa angka bulat sebelum dijumlahkan
+        const dibeli = Number(p.jumlah);
+        if (p.email === email && p.status !== "Dibatalkan" && Number.isInteger(dibeli) && dibeli > 0) {
+          sudahBeli += dibeli;
+        }
       });
       return sudahBeli + jumlah <= KONSER.maksTiket ? "" :
         "Email ini sudah memesan " + sudahBeli + " tiket (maksimal " + KONSER.maksTiket + ").";
