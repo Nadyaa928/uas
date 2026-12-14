@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan Saya | Gemuruh Senja 2027</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="kepala">
+    <div class="wadah kepala-isi">
+      <a href="index.html" class="logo">Gemuruh Senja</a>
+      <button id="tombol-menu" class="tombol-menu" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+      <nav id="menu" aria-label="Menu utama">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="jadwal.html">Jadwal</a></li>
+          <li><a href="tiket.html">Beli tiket</a></li>
+          <li><a href="pesanan.html" class="aktif" aria-current="page">Pesanan saya <span id="jumlah-pesanan" class="lencana" hidden></span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wadah bagian">
+      <h1>Pesanan saya</h1>
+
+      <dl class="statistik">
+        <div><dt>Pesanan aktif</dt><dd id="s-pesanan">0</dd></div>
+        <div><dt>Tiket aktif</dt><dd id="s-tiket">0</dd></div>
+        <div><dt>Sudah dibayar</dt><dd id="s-total">Rp0</dd></div>
+      </dl>
+
+      <label for="cari-pesanan">Cari kode pesanan atau nama</label>
+      <input type="search" id="cari-pesanan" placeholder="Contoh: GS-">
+
+      <div id="daftar-pesanan"></div>
+    </section>
+
+    <dialog id="dialog-tiket" aria-labelledby="judul-tiket">
+      <h2 id="judul-tiket">E-tiket</h2>
+      <div id="isi-tiket"></div>
+      <div class="aksi">
+        <button type="button" id="cetak-tiket" class="tombol">Cetak</button>
+        <button type="button" id="tutup-tiket" class="tombol tombol-garis">Tutup</button>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah">
+      <p>&copy; 2027 Gemuruh Senja Music Festival</p>
+      <p>Proyek UAS Pemrograman Web 1. Acara, artis, dan transaksi bersifat fiktif (simulasi).</p>
+    </div>
+  </footer>
+
+  <div id="notifikasi" class="notifikasi" role="status" aria-live="polite"></div>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pesanan.js"></script>
+</body>
+</html>
